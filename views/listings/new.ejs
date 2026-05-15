@@ -1,0 +1,60 @@
+<% layout('/layouts/boilerplate') -%>
+<div class="row mt-4">
+  <div class="col-8 offset-2">
+    <h3>Create a new listing</h3>
+
+    <!-- `novalidate` stops native browser UI, our JS handles it -->
+    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input name="listing[title]" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter a title.</div>
+        <div class="valid-feedback">Title looks good</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="listing[description]" class="form-control" required></textarea>
+        <div class="invalid-feedback">Please enter description.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Upload Image</label>
+        <input name="listing[image]" type="file" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input name="listing[price]" type="number" min="0" class="form-control" required>
+        <div class="invalid-feedback">Please enter a price.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Location</label>
+        <input name="listing[location]" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter a location.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Country</label>
+        <input name="listing[country]" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter a country.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select name="listing[category]" class="form-select" required>
+          <option value="">Choose a category</option>
+          <% categories.forEach(category => { %>
+            <option value="<%= category %>"><%= category %></option>
+          <% }) %>
+        </select>
+        <div class="invalid-feedback">Please select a category.</div>
+      </div>
+
+      <button class="btn btn-dark add-btn">Add Listing</button> <br><br>
+    </form>
+  </div>
+</div>
+
+<script src="/js/script.js"></script>

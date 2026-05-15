@@ -1,0 +1,146 @@
+<% layout('/layouts/boilerplate') -%>
+<body>
+    <br>
+    <style>
+        #filters{
+            display:flex;
+            flex-wrap:wrap;
+            gap:1rem;
+        }
+
+        .filter{
+            text-align:center;
+            margin-right:2rem;
+            opacity:0.8;
+            border-radius:12px;
+            transition: background 0.2s ease, opacity 0.2s ease;
+        }
+
+        .filter a{
+            display:inline-flex;
+            flex-direction:column;
+            align-items:center;
+            gap:0.4rem;
+            padding:0.7rem 0.9rem;
+            border-radius:12px;
+            color:inherit;
+        }
+
+        .filter:hover,
+        .filter.active{
+            opacity:1;
+            cursor:pointer;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .listings-search-bar{
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input-group .form-control{
+            min-width: 300px;
+        }
+    </style>
+    <div class="listings-search-bar">
+        <form method="GET" action="/listings" class="row g-2 align-items-center">
+            <div class="col-auto flex-fill">
+                <div class="input-group search-input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="search" name="search" class="form-control border-start-0" placeholder="Search stays, locations, properties" value="<%= searchQuery || '' %>">
+                </div>
+            </div>
+            <% if (categoryFilter) { %>
+                <input type="hidden" name="category" value="<%= categoryFilter %>">
+            <% } %>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-dark px-4">Search</button>
+            </div>
+        </form>
+        <% if (searchQuery) { %>
+            <p class="text-muted mt-2 mb-0">Showing results for "<%= searchQuery %>"</p>
+        <% } %>
+    </div>
+    <div id="filters">
+        <div class="filter <%= !categoryFilter ? 'active' : '' %>">
+            <a href="/listings" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-fire"></i></div>
+                <p>Trending</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Rooms' ? 'active' : '' %>">
+            <a href="/listings?category=Rooms" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-bed"></i></div>
+                <p>Rooms</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Beachfront' ? 'active' : '' %>">
+            <a href="/listings?category=Beachfront" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-umbrella-beach"></i></div>
+                <p>Beachfront</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Cabins' ? 'active' : '' %>">
+            <a href="/listings?category=Cabins" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-home"></i></div>
+                <p>Cabins</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Amazing pools' ? 'active' : '' %>">
+            <a href="/listings?category=Amazing%20pools" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-swimming-pool"></i></div>
+                <p>Amazing pools</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Mansions' ? 'active' : '' %>">
+            <a href="/listings?category=Mansions" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-building"></i></div>
+                <p>Mansions</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Tiny homes' ? 'active' : '' %>">
+            <a href="/listings?category=Tiny%20homes" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-house"></i></div>
+                <p>Tiny homes</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Islands' ? 'active' : '' %>">
+            <a href="/listings?category=Islands" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-map"></i></div>
+                <p>Islands</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'National parks' ? 'active' : '' %>">
+            <a href="/listings?category=National%20parks" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-tree"></i></div>
+                <p>National parks</p>
+            </a>
+        </div>
+        <div class="filter <%= categoryFilter === 'Skiing' ? 'active' : '' %>">
+            <a href="/listings?category=Skiing" style="text-decoration:none;color:inherit;">
+                <div><i class="fa-solid fa-skiing"></i></div>
+                <p>Skiing</p>
+            </a>
+        </div>
+    </div>
+    <br>
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1">
+          <% for (let listing of allListings) { %> 
+        <div class="col">
+            <a href="/listings/<%= listing._id %>" style="text-decoration: none; color: inherit;">
+                <div class="card h-100">
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height:20rem">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <p class="card-text"> 
+                            <b><%= listing.title %></b><br>
+                            &#8377;<%= listing.price.toLocaleString("en-IN") %> /night
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    <% } %>
+</div>
+</body>
+
+
