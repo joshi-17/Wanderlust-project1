@@ -58,8 +58,10 @@
         </form>
         <% if (searchQuery) { %>
             <p class="text-muted mt-2 mb-0">Showing results for "<%= searchQuery %>"</p>
+            <a href="/listings<%= categoryFilter ? '?category=' + encodeURIComponent(categoryFilter) : '' %>" class="btn btn-sm btn-outline-secondary mt-2">Clear search</a>
         <% } %>
     </div>
+    <% const searchParam = searchQuery ? `&search=${encodeURIComponent(searchQuery)}` : ''; %>
     <div id="filters">
         <div class="filter <%= !categoryFilter ? 'active' : '' %>">
             <a href="/listings" style="text-decoration:none;color:inherit;">
@@ -68,55 +70,55 @@
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Rooms' ? 'active' : '' %>">
-            <a href="/listings?category=Rooms" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Rooms<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-bed"></i></div>
                 <p>Rooms</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Beachfront' ? 'active' : '' %>">
-            <a href="/listings?category=Beachfront" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Beachfront<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-umbrella-beach"></i></div>
                 <p>Beachfront</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Cabins' ? 'active' : '' %>">
-            <a href="/listings?category=Cabins" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Cabins<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-home"></i></div>
                 <p>Cabins</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Amazing pools' ? 'active' : '' %>">
-            <a href="/listings?category=Amazing%20pools" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Amazing%20pools<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-swimming-pool"></i></div>
                 <p>Amazing pools</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Mansions' ? 'active' : '' %>">
-            <a href="/listings?category=Mansions" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Mansions<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-building"></i></div>
                 <p>Mansions</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Tiny homes' ? 'active' : '' %>">
-            <a href="/listings?category=Tiny%20homes" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Tiny%20homes<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-house"></i></div>
                 <p>Tiny homes</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Islands' ? 'active' : '' %>">
-            <a href="/listings?category=Islands" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Islands<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-map"></i></div>
                 <p>Islands</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'National parks' ? 'active' : '' %>">
-            <a href="/listings?category=National%20parks" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=National%20parks<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-tree"></i></div>
                 <p>National parks</p>
             </a>
         </div>
         <div class="filter <%= categoryFilter === 'Skiing' ? 'active' : '' %>">
-            <a href="/listings?category=Skiing" style="text-decoration:none;color:inherit;">
+            <a href="/listings?category=Skiing<%= searchParam %>" style="text-decoration:none;color:inherit;">
                 <div><i class="fa-solid fa-skiing"></i></div>
                 <p>Skiing</p>
             </a>
